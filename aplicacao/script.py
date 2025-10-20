@@ -5,6 +5,7 @@ PATH = Path(__file__).parent
 
 caminho_arquivo = PATH/'dados'/'patients.csv'
 
+
 df = pd.read_csv(caminho_arquivo)
 
 
@@ -17,7 +18,8 @@ print(df.head(5))
 
 pacientes_idosos = df[df['age']>65]
 print('-' * 100)
-print(f'\n Quantidade de pacientes idosos é {len(pacientes_idosos)}')
+print(f'\n Quantidade de pacientes idosos é ')
+print(pacientes_idosos)
 
 cirurgia_alta_satisfacao = df[(df['service'] == 'surgery') & (df['satisfaction'] > 90)]
 print('-' * 100)
@@ -38,3 +40,20 @@ print('-' * 100)
 contagem_por_servico = df['service'].value_counts()
 print("\nNúmero de pacientes por serviço:")
 print(contagem_por_servico)
+
+caminho_saida = PATH/'dados'/'analise_pacientes.xlsx'
+
+with pd.ExcelWriter(caminho_saida) as writer:
+    df.to_excel(writer, sheet_name= 'Dados Completos', index=False)
+
+    pacientes_idosos.to_excel(writer, sheet_name= 'Pacientes Idosos', index=False )
+
+    cirurgia_alta_satisfacao.to_excel(writer, sheet_name='Cirurgia Alta Satisfação', index=False)
+
+    longa_estadia.to_excel(writer,sheet_name='Longa Estadia',index=False)
+
+    media_por_servico.to_excel(writer, sheet_name='Media por Servico')
+
+    contagem_por_servico.to_excel(writer,sheet_name='Contagem por Servico') 
+
+print('\n Exportação feita com sucesso.')   
