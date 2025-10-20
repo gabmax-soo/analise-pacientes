@@ -33,7 +33,7 @@ Pathlib
 🔧 Instalação
 bash
 # Clone o repositório
-git clone https://github.com/gabmax-soo/analise-pacientes.git
+git clone https://github.com/gabmax-soo/analisar-pacientes.git
 cd analise-pacientes
 
 # Instale as dependências
