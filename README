@@ -1,0 +1,131 @@
+Análise de Dados de Pacientes Hospitalares
+Script em Python para análise de dados de pacientes hospitalares, processamento de informações e geração de relatórios em Excel.
+
+📊 Descrição
+Este projeto realiza a análise de dados de pacientes hospitalares, incluindo processamento de datas, cálculo de tempo de permanência, filtragem de pacientes por critérios específicos e geração de relatórios consolidados em formato Excel.
+
+🚀 Funcionalidades
+Processamento de Datas: Conversão e cálculo de tempo de permanência
+
+Filtros Específicos:
+
+Pacientes idosos (>65 anos)
+
+Pacientes de cirurgia com alta satisfação (>90)
+
+Pacientes com longa estadia (>10 dias)
+
+Análises Estatísticas:
+
+Média de idade e satisfação por serviço
+
+Contagem de pacientes por serviço
+
+Exportação Automática: Geração de relatório multi-aba em Excel
+
+📋 Pré-requisitos
+Python 3.6+
+
+Pandas
+
+Pathlib
+
+🔧 Instalação
+bash
+# Clone o repositório
+git clone https://github.com/gabmax-soo/analise-pacientes.git
+cd analise-pacientes
+
+# Instale as dependências
+pip install pandas openpyxl
+🎯 Como Usar
+Estrutura de Arquivos Necessária
+text
+projeto/
+├── analise_pacientes.py
+└── dados/
+    └── patients.csv
+Execução
+bash
+python analise_pacientes.py
+Saída Esperada
+O script irá:
+
+Processar os dados do arquivo patients.csv
+
+Exibir análises no console
+
+Gerar o arquivo analise_pacientes.xlsx com 6 abas:
+
+Dados Completos: Dataset completo processado
+
+Pacientes Idosos: Pacientes com mais de 65 anos
+
+Cirurgia Alta Satisfação: Pacientes de cirurgia com satisfação >90
+
+Longa Estadia: Pacientes com permanência >10 dias
+
+Media por Servico: Médias de idade e satisfação por serviço
+
+Contagem por Servico: Número de pacientes por serviço
+
+📊 Estrutura dos Dados de Entrada
+O arquivo patients.csv deve conter as seguintes colunas:
+
+arrival_date: Data de chegada do paciente
+
+departure_date: Data de saída do paciente
+
+age: Idade do paciente
+
+service: Tipo de serviço (cirurgia, etc.)
+
+satisfaction: Nível de satisfação (0-100)
+
+🛠️ Personalização
+Modificar Critérios de Filtro
+python
+# Alterar idade para pacientes idosos
+pacientes_idosos = df[df['age'] > 70]
+
+# Alterar satisfação mínima
+cirurgia_alta_satisfacao = df[(df['service'] == 'surgery') & (df['satisfaction'] > 95)]
+
+# Alterar dias de estadia
+longa_estadia = df[df['duration of stay'] > 15]
+Adicionar Novas Análises
+python
+# Exemplo: Adicionar análise por gênero
+analise_genero = df.groupby('gender')['satisfaction'].mean()
+📈 Exemplo de Saída no Console
+text
+----------------------------------------------------------------------------------------------------
+ Quantidade de pacientes idosos é 
+        patient_id arrival_date departure_date  age    service  satisfaction  duration of stay
+...
+
+----------------------------------------------------------------------------------------------------
+Pacientes de cirurgia com alta satisfação
+        patient_id arrival_date departure_date  age    service  satisfaction  duration of stay
+...
+
+Exportação feita com sucesso.
+🤝 Contribuição
+Faça o fork do projeto
+
+Crie uma branch para sua feature (git checkout -b feature/AmazingFeature)
+
+Commit suas mudanças (git commit -m 'Add some AmazingFeature')
+
+Push para a branch (git push origin feature/AmazingFeature)
+
+Abra um Pull Request
+
+📄 Licença
+Este projeto está sob a licença MIT. Veja o arquivo LICENSE para detalhes.
+
+👥 Autor
+Gabriel Maximiano Soares - gabrielmaximiano608@gmail.com
+
+🔄 Versão
+1.0.0
